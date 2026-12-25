@@ -132,6 +132,22 @@ class ImageAllowlistTest extends TestCase
         $this->assertSame('*', $response->headers->get('Access-Control-Allow-Origin'));
     }
 
+    /**
+     * 앞단 nginx 캐시는 원본 응답에 Accept-Ranges 가 있을 때만 부분 요청에 206 으로 답한다. 없으면 iOS 에서 재생되지 않는다.
+     */
+    public function test_a_video_is_served_as_mp4_that_accepts_range_requests(): void
+    {
+        $this->mockService(function (MockInterface $mock): void {
+            $mock->shouldReceive('getStorageDisk')->once()->andReturn('bytes');
+        });
+
+        $response = $this->get('/orderhow/flyers/1/ad.mp4');
+
+        $response->assertOk();
+        $this->assertSame('video/mp4', $response->headers->get('Content-Type'));
+        $this->assertSame('bytes', $response->headers->get('Accept-Ranges'));
+    }
+
     public function test_resized_images_allow_cross_origin_reads(): void
     {
         $this->mockService(function (MockInterface $mock): void {
