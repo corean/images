@@ -146,6 +146,7 @@ class ImageAllowlistTest extends TestCase
         $response->assertOk();
         $this->assertSame('video/mp4', $response->headers->get('Content-Type'));
         $this->assertSame('bytes', $response->headers->get('Accept-Ranges'));
+        $this->assertSame('5', $response->headers->get('Content-Length'));
     }
 
     public function test_resized_images_allow_cross_origin_reads(): void
