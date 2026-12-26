@@ -40,11 +40,14 @@ class ImageController extends Controller
         }
 
         $imageData = $this->imageService->getStorageDisk($bucket, $path);
+        $isVideo = strtolower($extension) === 'mp4';
 
+        // iOS 는 영상을 부분 요청(Range)으로만 재생한다. 앞단 nginx 캐시가 Accept-Ranges 가 있는 응답을 잘라 206 으로 준다.
         return new Response($imageData, 200, [
-            'Content-Type' => 'image/'.(self::CONTENT_SUBTYPES[strtolower($extension)] ?? $extension),
+            'Content-Type' => $isVideo ? 'video/mp4' : 'image/'.(self::CONTENT_SUBTYPES[strtolower($extension)] ?? $extension),
             'Cache-Control' => 'public, max-age=31536000',
             'Access-Control-Allow-Origin' => '*',
+            ...($isVideo ? ['Accept-Ranges' => 'bytes'] : []),
         ]);
     }
 

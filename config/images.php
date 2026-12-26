@@ -29,7 +29,8 @@ return [
 
     /*
      * 원본 라우트가 돌려줄 확장자. 사진이 아닌 파일(binlog·엑셀·zip·json)이 같은 버킷에 있었다.
+     * mp4 는 스마트 전단 광고 영상.
      */
-    'original_extensions' => ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'tif', 'tiff'],
+    'original_extensions' => ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'tif', 'tiff', 'mp4'],
 
 ];
